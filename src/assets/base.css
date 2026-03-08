@@ -1,0 +1,26 @@
+:root {
+  --text-primary: #14213d;
+  --text-secondary: #3f4f7b;
+  --surface: #ffffff;
+  --surface-muted: #f2f5ff;
+  --border: #dce3f4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text-primary);
+  background-color: var(--surface-muted);
+  line-height: 1.5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
