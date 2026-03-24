@@ -85,6 +85,8 @@ async function copyUrl() {
 
 <style scoped>
 .card {
+  width: 100%;
+  min-width: 0;
   max-width: 860px;
   background-color: #fff;
   border: 1px solid #dce3f4;
@@ -151,6 +153,7 @@ code {
 .actions {
   margin-top: 1rem;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
 }
 
@@ -186,5 +189,16 @@ code {
 .error {
   color: #b42318;
   font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 0.9rem;
+  }
+
+  .button {
+    width: 100%;
+    text-align: center;
+  }
 }
 </style>

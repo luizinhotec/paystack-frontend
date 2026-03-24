@@ -9,6 +9,7 @@ const transactionStore = useTransactionStore()
 const balance = ref<WalletBalance | null>(null)
 const isLoadingBalance = ref(false)
 const balanceError = ref<string | null>(null)
+const backendOffline = ref(false)
 
 async function loadBalance() {
   if (!sessionStore.user?.address) {
@@ -18,11 +19,18 @@ async function loadBalance() {
 
   isLoadingBalance.value = true
   balanceError.value = null
+  backendOffline.value = false
 
   try {
     balance.value = await walletService.getBalance(sessionStore.user.address)
-  } catch {
-    balanceError.value = 'Nao foi possivel carregar o saldo da carteira.'
+  } catch (error) {
+    const message = error instanceof Error ? error.message : ''
+    if (message.includes('Failed to fetch') || message.includes('NetworkError')) {
+      backendOffline.value = true
+      balanceError.value = 'Backend indisponivel no momento.'
+    } else {
+      balanceError.value = 'Nao foi possivel carregar o saldo da carteira.'
+    }
   } finally {
     isLoadingBalance.value = false
   }
@@ -69,7 +77,13 @@ function statusClass(status: string) {
       </div>
 
       <p v-if="isLoadingBalance" class="muted">Carregando saldo...</p>
-      <p v-else-if="balanceError" class="error">{{ balanceError }}</p>
+      <div v-else-if="balanceError" class="error-box">
+        <p class="error">{{ balanceError }}</p>
+        <p v-if="backendOffline" class="muted">
+          Verifique se o servidor PHP esta rodando em <code>http://localhost:8080</code>.
+        </p>
+        <button class="button" type="button" @click="loadBalance">Tentar novamente</button>
+      </div>
       <div v-else-if="balance" class="balances">
         <div class="balance-item">
           <span>USDCx</span>
@@ -129,6 +143,8 @@ function statusClass(status: string) {
 }
 
 .card {
+  width: 100%;
+  min-width: 0;
   max-width: 860px;
   background-color: #ffffff;
   border: 1px solid #dce3f4;
@@ -154,6 +170,7 @@ h2 {
 .muted {
   margin: 0.35rem 0;
   color: #3a4a74;
+  overflow-wrap: anywhere;
 }
 
 .row {
@@ -188,6 +205,7 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   background-color: #f6f8ff;
   border: 1px solid #dce3f4;
   border-radius: 0.75rem;
@@ -205,6 +223,12 @@ h2 {
 .error {
   margin-top: 0.7rem;
   color: #b42318;
+}
+
+.error-box {
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.55rem;
 }
 
 .history {
@@ -248,5 +272,28 @@ h2 {
 .status-badge.pending {
   color: #b54708;
   background-color: #fff4e6;
+}
+
+code {
+  color: #1a2850;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 0.9rem;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .balance-item {
+    flex-wrap: wrap;
+  }
 }
 </style>

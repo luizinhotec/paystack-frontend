@@ -50,6 +50,8 @@ function onLogout() {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   padding: 1.5rem;
   border-bottom: 1px solid #dce3f4;
   background-color: #ffffffcc;
@@ -59,6 +61,7 @@ function onLogout() {
 .brand {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.25rem;
 }
 
@@ -97,6 +100,7 @@ function onLogout() {
 
 .top-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 
@@ -114,5 +118,23 @@ function onLogout() {
   color: #ffffff;
   background-color: #3557e6;
   border-color: #3557e6;
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: 0.9rem;
+  }
+
+  .app-content {
+    padding: 0.9rem;
+  }
+
+  .title {
+    font-size: 1.15rem;
+  }
+
+  .button.secondary {
+    margin-left: auto;
+  }
 }
 </style>

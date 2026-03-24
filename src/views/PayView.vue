@@ -190,6 +190,8 @@ onUnmounted(() => {
 
 <style scoped>
 .card {
+  width: 100%;
+  min-width: 0;
   max-width: 860px;
   background-color: #fff;
   border: 1px solid #dce3f4;
@@ -216,6 +218,10 @@ h2 {
   display: grid;
   gap: 0.35rem;
   margin-bottom: 0.9rem;
+}
+
+.summary p {
+  overflow-wrap: anywhere;
 }
 
 .field {
@@ -281,5 +287,16 @@ input {
 .muted {
   margin-top: 0.5rem;
   color: #44537f;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 0.9rem;
+  }
+
+  .button {
+    width: 100%;
+  }
 }
 </style>

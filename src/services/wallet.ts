@@ -22,6 +22,13 @@ export const walletService = {
       return createMockBalance()
     }
 
-    return http.get<WalletBalance>(`/wallet/balance?address=${encodeURIComponent(address)}`)
+    try {
+      return await http.get<WalletBalance>(`/wallet/balance?address=${encodeURIComponent(address)}`)
+    } catch (error) {
+      if (error instanceof Error) {
+        throw new Error(`WALLET_BALANCE_ERROR:${error.message}`)
+      }
+      throw new Error('WALLET_BALANCE_ERROR:Erro desconhecido')
+    }
   },
 }
